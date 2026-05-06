@@ -1,0 +1,11 @@
+{
+  "name": "offset-orbit",
+  "summary": "Offset Orbit is a static browser visualization of IANA timezone offsets across 2026, generated from Python zoneinfo and rendered as a heatmap plus searchable zone explorer.",
+  "category": "data-viz",
+  "tech_stack": ["HTML", "CSS", "JavaScript", "Node.js test runner", "Python zoneinfo"],
+  "test_commands": ["npm test"],
+  "run_commands": ["npm run build:data", "npm run serve"],
+  "github_repo": "jamiegonzalez929/offset-orbit",
+  "github_url": "https://github.com/jamiegonzalez929/offset-orbit",
+  "pages_url": "https://jamiegonzalez929.github.io/offset-orbit/"
+}

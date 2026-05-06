@@ -1,0 +1,4 @@
+node_modules/
+.DS_Store
+codex-events.jsonl
+codex-prompt.md

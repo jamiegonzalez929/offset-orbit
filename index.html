@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Offset Orbit</title>
+    <link rel="stylesheet" href="./src/styles.css">
+  </head>
+  <body>
+    <main>
+      <header class="hero">
+        <div>
+          <h1>Offset Orbit</h1>
+          <p class="lede">
+            A static atlas of IANA timezone offsets sampled through 2026, showing where civil time stays fixed and where daylight-saving shifts move zones through the year.
+          </p>
+        </div>
+        <div class="stats" aria-label="Timezone data summary">
+          <div class="stat"><strong id="zoneCount">0</strong><span>IANA zones</span></div>
+          <div class="stat"><strong id="offsetCount">0</strong><span>offset bins</span></div>
+          <div class="stat"><strong id="shiftCount">0</strong><span>seasonal zones</span></div>
+          <div class="stat"><strong id="range">UTC</strong><span>observed range</span></div>
+        </div>
+      </header>
+
+      <section aria-labelledby="heatmapTitle">
+        <div class="toolbar">
+          <h2 id="heatmapTitle">Monthly Offset Density</h2>
+        </div>
+        <div id="heatmap" aria-label="Heatmap of timezone counts by month and UTC offset"></div>
+      </section>
+
+      <section class="insights" aria-label="Offset insights">
+        <div class="panel">
+          <h3 id="regionSummary">All regions</h3>
+          <p id="regionDetails"></p>
+        </div>
+        <div class="panel">
+          <h3>Largest Seasonal Movers</h3>
+          <ul id="topChangers"></ul>
+        </div>
+      </section>
+
+      <section aria-labelledby="zoneTitle">
+        <div class="toolbar">
+          <h2 id="zoneTitle">Zone Explorer</h2>
+          <div class="controls">
+            <select id="regionSelect" aria-label="Filter by IANA region"></select>
+            <input id="zoneSearch" type="search" placeholder="Search zones" aria-label="Search timezone names">
+          </div>
+          <span id="resultCount" class="footer-note"></span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Zone</th>
+                <th>Region</th>
+                <th>Observed offsets</th>
+                <th>Pattern</th>
+              </tr>
+            </thead>
+            <tbody id="zoneRows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section>
+        <p class="footer-note">
+          Data is generated locally from Python zoneinfo, sampled at noon UTC on the 15th of each month in 2026. Historical and future legal timezone changes depend on the tzdata installed on the build machine.
+        </p>
+      </section>
+    </main>
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>
